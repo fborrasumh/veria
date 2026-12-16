@@ -47,7 +47,7 @@ python3 tests/veria_test.py         # navegador con Playwright (58 comprobacione
 
 ## Autoría
 
-Fernando Borrás, Juan Carlos Rodrigez Vidal y David León Espí. ORCID y afiliaciones: pendientes de confirmar.
+Fernando Borrás Rocher, Juan Carlos Rodríguez Vidal y David León Espí. ORCID y afiliaciones: pendientes de confirmar.
 
 A partir del expediente de especificación VERIA (Especificación maestra, Catálogo de controles y Módulo de seguridad específica de IA, v1.0–v1.1, diciembre de 2026).
 
