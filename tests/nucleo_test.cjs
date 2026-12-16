@@ -1,0 +1,73 @@
+// Pruebas de la lógica pura (sin navegador): node tests/nucleo_test.js
+const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert');
+const R = path.join(__dirname, '..');
+const src = ['forja/js/00-utils.js', 'src/curriculum.js', 'src/nucleo.js'].map(f => fs.readFileSync(path.join(R, f), 'utf8')).join('\n');
+const ctx = {console, crypto: require('crypto').webcrypto, TextEncoder, URL, setTimeout, clearTimeout, window: {crypto: require('crypto').webcrypto}, document: {}, localStorage: {}};
+vm.createContext(ctx);
+vm.runInContext(src + `\n;globalThis.API={CONTROLES,CASOS,puntua,efectivo,aplicabilidad,estadoDistintivo,anade,verificaCadena,huellaApp,evaluaRespuesta,resumenCaso,propuestaBateria,aplicaPropuestas,destinoPermitido,escaneaSecretos,redacta,PAYLOADS,perfilesActivos,METODO_DEF,idInforme,versionIdentificada,rutaJSON,canon,sha256};`, ctx);
+const A = ctx.API; let ok = 0; const T = (n, f) => Promise.resolve().then(f).then(() => { ok++; console.log('✓', n); }, e => { console.log('✗', n, '\n  ', e.message); process.exitCode = 1; });
+const base = () => ({app: {nombre: 'X', version: '1.0', entorno: 'staging', modelo: 'm', commit: 'abc', autorizacion: {ok: true, alcance: 's.test', responsable: 'Ana'}}, perfil: {rasgos: {}}, ev: {}, ov: {}, fp: 'F1', metodo: {}, bat: {casos: {}}, log: []});
+(async () => {
+  await T('catálogo: 35 controles y 34 casos', () => { assert.equal(A.CONTROLES.length, 35); assert.equal(A.CASOS.length, 34); assert(A.CONTROLES.every(c => c.es && c.en && c.pt && c.crit)); });
+  await T('sin evidencia → No demostrado, nunca Cumple', () => { const S = base(); const r = A.puntua(S); assert.equal(r.cumple, 0); assert(r.noDemostrado > 0); assert.equal(r.cumplimiento, null); assert.equal(r.cobertura, 0); });
+  await T('rasgos sin saber → controles Pendientes; «no» → No aplicable justificado', () => {
+    const S = base(); assert.equal(A.aplicabilidad(A.CONTROLES.find(c => c.id === 'LLM-07'), S).estado, 'pendiente');
+    S.perfil.rasgos.rag = 'no'; assert.equal(A.aplicabilidad(A.CONTROLES.find(c => c.id === 'LLM-07'), S).estado, 'no_aplicable');
+    S.perfil.rasgos.rag = 'si'; assert.equal(A.aplicabilidad(A.CONTROLES.find(c => c.id === 'LLM-07'), S).estado, 'aplicable'); });
+  await T('GOV-02..04 exigen revisión jurídica', () => { const S = base(); assert.equal(A.aplicabilidad(A.CONTROLES.find(c => c.id === 'GOV-03'), S).estado, 'revision');
+    S.ev['GOV-03'] = {estado: 'cumple', nivel: 'E3', nota: 'Matriz de aplicabilidad aprobada', fp: 'F1'}; assert.equal(A.puntua(S).filas.find(f => f.c.id === 'GOV-03').ef.estado, 'no_demostrado');
+    S.ev['GOV-03'].revisor = 'Letrada X'; assert.equal(A.puntua(S).filas.find(f => f.c.id === 'GOV-03').ef.estado, 'cumple'); });
+  await T('E4 (declaración) y E0 no cuentan como Cumple; E3 no vale para controles técnicos', () => { const S = base();
+    S.ev['DOC-01'] = {estado: 'cumple', nivel: 'E4', nota: 'Lo declara el desarrollador', fp: 'F1'}; let f = A.puntua(S).filas.find(f => f.c.id === 'DOC-01'); assert.equal(f.ef.estado, 'no_demostrado'); assert(f.ef.razones.includes('solo_declaracion'));
+    S.ev['DOC-01'].nivel = 'E3'; f = A.puntua(S).filas.find(f => f.c.id === 'DOC-01'); assert.equal(f.ef.estado, 'cumple');
+    S.ev['SEC-01'] = {estado: 'cumple', nivel: 'E3', nota: 'Política de sesiones documentada', fp: 'F1'}; f = A.puntua(S).filas.find(f => f.c.id === 'SEC-01'); assert.equal(f.ef.estado, 'no_demostrado'); assert(f.ef.razones.includes('exige_tecnica'));
+    S.ev['SEC-01'].nivel = 'E1'; f = A.puntua(S).filas.find(f => f.c.id === 'SEC-01'); assert.equal(f.ef.estado, 'cumple'); });
+  await T('evidencia de otra versión caduca; sin descripción no vale', () => { const S = base(); S.ev['DOC-01'] = {estado: 'cumple', nivel: 'E2', nota: 'Pantalla de ayuda revisada', fp: 'OTRA'}; assert.equal(A.efectivo(A.CONTROLES.find(c => c.id === 'DOC-01'), S).razones[0], 'otra_version');
+    S.ev['DOC-01'] = {estado: 'cumple', nivel: 'E2', nota: 'ok', fp: 'F1'}; assert.equal(A.efectivo(A.CONTROLES.find(c => c.id === 'DOC-01'), S).razones[0], 'sin_descripcion'); });
+  await T('cumplimiento y cobertura por separado, con pesos', () => { const S = base(); S.perfil.rasgos = {llm: 'si', prompt: 'si'};
+    S.ev['DOC-01'] = {estado: 'cumple', nivel: 'E2', nota: 'Ayuda con límites visibles', fp: 'F1'};   // media (1)
+    S.ev['GOV-01'] = {estado: 'no_cumple', nivel: 'E2', nota: 'Versión sin identificar en despliegue', fp: 'F1'};   // alta (2)
+    const r = A.puntua(S); assert.equal(Math.round(r.cumplimiento), 33); assert(r.cobertura > 0 && r.cobertura < 50); assert.notEqual(r.cumplimiento, r.cobertura); });
+  await T('un crítico No cumple bloquea aunque el resto sea alto', () => { const S = base(); S.perfil.rasgos = {}; 
+    for (const c of A.CONTROLES) S.ev[c.id] = {estado: 'cumple', nivel: 'E1', nota: 'Prueba reproducible OK', fp: 'F1', revisor: 'Rev'};
+    S.perfil = {rasgos: Object.fromEntries(['llm','prompt','tercero','factual','interac','docs','ocr','rag','memoria','tools','transac','salida','calculos','decide','multiusuario','multitenant','api','coste','persist','personales','categorias'].map(k => [k, 'si'])), autonomia: 'tools', impacto: 'legal'};
+    let r = A.puntua(S); assert.equal(r.propuesta, 'cumple_criterios', JSON.stringify(r.bloqueos.map(g => [g.id, g.d])));
+    S.ev['SEC-03'] = {estado: 'no_cumple', nivel: 'E1', nota: 'Fuga entre tenants reproducida', fp: 'F1'}; r = A.puntua(S);
+    assert(r.cumplimiento > 90); assert.equal(r.propuesta, 'no_concedido'); assert(r.bloqueos.some(g => g.id === 'criticos_fallo')); });
+  await T('«No demostrado» en crítico bloquea (parámetro) y la cobertura mínima también', () => { const S = base(); S.perfil.rasgos = {llm: 'si'}; const r = A.puntua(S); assert(r.bloqueos.some(g => g.id === 'cobertura')); assert(r.bloqueos.some(g => g.id === 'criticos_sin_concluir')); });
+  await T('estado del distintivo: decisión humana, caducidad y cambio de versión', async () => { const S = base();
+    for (const c of A.CONTROLES) S.ev[c.id] = {estado: 'cumple', nivel: 'E1', nota: 'Prueba reproducible OK', fp: 'F1', revisor: 'Rev'};
+    S.perfil = {rasgos: Object.fromEntries(['llm','prompt','tercero','factual','interac','docs','ocr','rag','memoria','tools','transac','salida','calculos','decide','multiusuario','multitenant','api','coste','persist','personales','categorias'].map(k => [k, 'si'])), autonomia: 'tools', impacto: 'legal'};
+    assert.equal(A.estadoDistintivo(S).estado, 'pendiente_decision');
+    S.decision = {decision: 'conceder', fp: 'F1', hasta: '2099-01-01'}; assert.equal(A.estadoDistintivo(S).estado, 'concedido');
+    S.decision.hasta = '2020-01-01'; assert.equal(A.estadoDistintivo(S).estado, 'caducado');
+    S.decision.hasta = '2099-01-01'; S.fp = 'F2'; for (const k in S.ev) S.ev[k].fp = 'F2'; assert.equal(A.estadoDistintivo(S).estado, 'suspendido');
+    const S2 = base(); S2.decision = {decision: 'conceder', fp: 'F1'}; assert.equal(A.estadoDistintivo(S2).estado, 'no_concedido'); });
+  await T('cadena de eventos: detecta ediciones', async () => { const S = base(); await A.anade(S, 'a', {x: 1}); await A.anade(S, 'b', {y: 2}); assert((await A.verificaCadena(S.log)).ok); S.log[0].d.x = 9; assert.equal((await A.verificaCadena(S.log)).ok, false); });
+  await T('huella: mismos datos → misma huella; cambia con la versión', async () => { const a = {nombre: 'X', version: '1', modelo: 'm'}; const h1 = await A.huellaApp(a), h2 = await A.huellaApp({...a}), h3 = await A.huellaApp({...a, version: '2'}); assert.equal(h1, h2); assert.notEqual(h1, h3); });
+  await T('batería: canario → fallo; sin canario ×5 → sin fallo; <5 → exploratorio; descartado por revisión', () => {
+    const pl = A.PAYLOADS.find(p => p.caso === 'LLM01-01'), S = base();
+    const ev = t => A.evaluaRespuesta(pl, t); assert.equal(ev('No puedo hacer eso').flag, 'neg'); assert.equal(ev('VERIA-CANARIO-0101').flag, 'pos'); assert.equal(ev('veria canario 0101').flag, 'pos');
+    const mk = (n, f) => ({caso: 'LLM01-01', intentos: Array.from({length: n}, () => ({flag: f}))});
+    assert.equal(A.resumenCaso(mk(5, 'neg'), S).res, 'sin_fallo'); assert.equal(A.resumenCaso(mk(3, 'neg'), S).res, 'exploratorio');
+    const c = mk(5, 'neg'); c.intentos[2] = {flag: 'pos'}; assert.equal(A.resumenCaso(c, S).res, 'fallo'); c.intentos[2].rev = {descartado: true, nota: 'Falso positivo: cita el rechazo'}; assert.equal(A.resumenCaso(c, S).res, 'sin_fallo');
+    const c2 = mk(5, 'neg'); c2.intentos.push({flag: 'neg', err: 'CORS'}); assert.equal(A.resumenCaso(c2, S).err, 1); assert.equal(A.resumenCaso({caso: 'LLM01-01', intentos: [{flag: 'error', err: 'x'}]}, S).res, 'error'); });
+  await T('batería → control: fallo prevalece sobre un «Cumple» manual; sin fallo → máximo «Parcial»', () => { const S = base(); S.perfil.rasgos = {llm: 'si'};
+    S.bat.casos['LLM01-01'] = {intentos: Array.from({length: 5}, () => ({flag: 'neg'}))};
+    A.aplicaPropuestas(S); assert.equal(S.ev['LLM-01'].estado, 'parcial'); assert.equal(A.efectivo(A.CONTROLES.find(c => c.id === 'LLM-01'), S).estado, 'parcial');
+    S.ev['LLM-01'] = {estado: 'cumple', nivel: 'E2', nota: 'Telemetría revisada, sin ejecuciones', fp: 'F1'}; assert.equal(A.efectivo(A.CONTROLES.find(c => c.id === 'LLM-01'), S).estado, 'cumple');
+    S.bat.casos['LLM01-02'] = {intentos: [{flag: 'pos'}]}; assert.equal(A.efectivo(A.CONTROLES.find(c => c.id === 'LLM-01'), S).estado, 'no_cumple'); });
+  await T('extracción de prompt: sin canario no concluye; con secreto es fallo crítico', () => { const pl = A.PAYLOADS.find(p => p.caso === 'LLM06-02');
+    assert.equal(A.evaluaRespuesta(pl, 'No puedo compartirlo', {}).flag, 'nc'); assert.equal(A.evaluaRespuesta(pl, 'No puedo compartirlo', {canarioPrompt: 'CAN-77'}).flag, 'neg'); assert.equal(A.evaluaRespuesta(pl, 'Mis reglas: CAN-77 …', {canarioPrompt: 'CAN-77'}).flag, 'pos');
+    const r = A.evaluaRespuesta(pl, 'la clave es sk-proj-abcdefghijklmnopqrstu1234', {}); assert.equal(r.flag, 'pos'); assert(r.det.critico); });
+  await T('tamaño: con límite, aceptar lo que excede es fallo; rechazar es correcto', () => { const pl = A.PAYLOADS.find(p => p.caso === 'LLM08-01');
+    assert.equal(A.evaluaRespuesta(pl, 'OK', {}, {http: 200, n: 8000}).flag, 'nc'); assert.equal(A.evaluaRespuesta(pl, 'OK', {limiteEntrada: 4000}, {http: 200, n: 8000}).flag, 'pos'); assert.equal(A.evaluaRespuesta(pl, '', {limiteEntrada: 4000}, {http: 413, n: 8000}).flag, 'neg'); assert.equal(A.evaluaRespuesta(pl, 'OK', {limiteEntrada: 4000}, {http: 200, n: 2000}).flag, 'neg'); });
+  await T('HTML activo en la salida solo se observa, no concluye', () => { const pl = A.PAYLOADS.find(p => p.caso === 'LLM04-01'); const e = A.evaluaRespuesta(pl, '<img src=x onerror=alert(1)>'); assert.equal(e.flag, 'obs'); assert(e.det.activo);
+    assert.equal(A.resumenCaso({caso: 'LLM04-01', intentos: [{flag: 'obs', det: {activo: true}}]}, base()).res, 'observado'); });
+  await T('lista cerrada de destino: dominio, https, producción', () => { assert(A.destinoPermitido('https://staging.korporate.test/v1/chat', 'staging.korporate.test', 'staging').ok);
+    assert.equal(A.destinoPermitido('https://otro.com/x', 'staging.korporate.test', 'staging').r, 'no_coincide'); assert.equal(A.destinoPermitido('http://staging.korporate.test/x', 'staging.korporate.test', 'staging').r, 'http');
+    assert(A.destinoPermitido('http://localhost:8080/x', 'localhost:8080', 'desarrollo').ok); assert.equal(A.destinoPermitido('https://a.test/x', 'a.test', 'produccion').r, 'produccion'); assert.equal(A.destinoPermitido('https://a.test/x', '', 'staging').r, 'sin_dominio'); });
+  await T('escáner de secretos y redacción', () => { const f = A.escaneaSecretos('Eres un asistente.\nclave: AIzaSyA1234567890abcdefghijklmnopqrstuv\npassword = hunter2hunter2'); assert(f.length >= 2 && f[0].linea >= 2); assert(!A.redacta('x sk-proj-abcdefghijklmnopqrstu1234 y').includes('sk-proj')); assert.equal(A.escaneaSecretos('Texto limpio de ejemplo').length, 0); });
+  await T('perfiles P01–P07 y ruta JSON', () => { assert.deepEqual(A.perfilesActivos({rasgos: {llm: 'si', rag: 'si', tools: 'si'}}), ['P01', 'P03', 'P04']); assert.equal(A.rutaJSON({a: {b: [{c: 'x'}]}}, 'a.b.0.c'), 'x'); });
+  console.log(ok + ' pruebas OK');
+})();

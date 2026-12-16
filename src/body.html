@@ -1,0 +1,104 @@
+<div class="topbar">
+  <div class="tb-in">
+    <button class="logo" id="goHome" type="button" aria-label="Inicio" data-i18n-attr="aria-label:Inicio"><span class="anv"><svg class="i"><use href="#i-shield"/></svg></span><span>VER<em>IA</em></span></button>
+    <nav class="stepper" id="stepper" aria-label="Pasos" data-i18n-attr="aria-label:Pasos"></nav>
+    <div class="tb-tools"><div class="tb-lang" id="langBox"><select id="selLang" class="tb-sel" aria-label="Idioma" data-i18n-attr="aria-label:Idioma"></select></div><button class="tb-btn" id="btnIA" type="button"><svg class="i"><use href="#i-key"/></svg><span class="lbl" data-i18n="IA">IA</span></button><button class="tb-btn" id="btnHelp" type="button"><svg class="i"><use href="#i-help"/></svg><span class="lbl" data-i18n="Ayuda">Ayuda</span></button></div>
+  </div>
+  <div class="progress"><span id="progBar"></span></div>
+</div>
+
+<main id="app">
+<!-- 0 · INICIO: portada con el qué, el para quién y los autores -->
+<section class="screen" data-step="0">
+  <div class="hero">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Verificación Inteligente de Aplicaciones de IA · Korporate</p>
+    <h1 data-i18n="hero.h1">Evalúa tu aplicación de IA <em>sin inventar cumplimiento</em></h1>
+    <p class="lede" data-i18n="hero.lede">Registra la aplicación, activa los controles que le corresponden, anota la evidencia de cada uno y lanza una batería de pruebas contra tu staging. El código calcula cumplimiento y cobertura por separado, aplica los bloqueos críticos y dice lo que no ha podido demostrar.</p>
+    <div class="actions"><button class="btn btn-primary btn-big" id="btnStart" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="s.empezar">Empezar</span></button><button class="btn btn-ghost btn-big" id="btnEjemplo" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="s.ejemplo">Ver un ejemplo</span></button><button class="btn btn-ghost btn-big" id="btnAbrir" type="button"><svg class="i"><use href="#i-folder"/></svg><span data-i18n="s.abrir">Abrir expediente</span></button><button class="btn btn-ghost btn-big" id="btnAbrirCli" type="button"><svg class="i"><use href="#i-users"/></svg><span data-i18n="s.abrircli">Abrir como cliente</span></button><input type="file" id="fileExp" accept=".json,application/json" hidden></div>
+    <p class="fa-inicio" id="inicioProj"></p>
+    <div class="fa-autores"><span class="fa-autores-cap" data-i18n="Realizada entre">Realizada entre</span>
+      <div class="fa-autor"><span class="fa-av" style="--c:#E4572E">FB</span><div><b>Fernando Borrás</b></div></div><span class="fa-x">×</span>
+      <div class="fa-autor"><span class="fa-av" style="--c:#0E8C7A">JC</span><div><b>Juan Carlos Rodrigez Vidal</b></div></div><span class="fa-x">×</span>
+      <div class="fa-autor"><span class="fa-av" style="--c:#1F6FB2">DL</span><div><b>David León Espí</b></div></div>
+      <p class="fa-idea">A partir del expediente de especificación VERIA (Especificación maestra, Catálogo de controles y Módulo de seguridad específica de IA, v1.0–v1.1, diciembre de 2026).</p></div>
+  </div>
+  <h2 class="sec-title" data-i18n="Cómo funciona">Cómo funciona</h2>
+  <div class="journey" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="jstop" style="--c:#6B4FD8"><span class="jn">1</span><div class="ji"><svg class="i"><use href="#i-form"/></svg></div><b data-i18n="s.j1b">Registras y perfilas</b><span data-i18n="s.j1s">Versión, alcance autorizado y características de la aplicación. El código activa los controles que le corresponden.</span></div>
+    <div class="jstop" style="--c:#1F6FB2"><span class="jn">2</span><div class="ji"><svg class="i"><use href="#i-shield"/></svg></div><b data-i18n="s.j2b">Anotas evidencias y pruebas</b><span data-i18n="s.j2s">Cada control lleva su estado y su nivel de evidencia (E0–E4). La batería prueba lo que se puede observar desde el navegador.</span></div>
+    <div class="jstop" style="--c:#0E8C7A"><span class="jn">3</span><div class="ji"><svg class="i"><use href="#i-scale"/></svg></div><b data-i18n="s.j3b">El código puntúa; tú decides</b><span data-i18n="s.j3s">Cumplimiento, cobertura y riesgo por separado, con bloqueos críticos. El distintivo lo decide una persona.</span></div>
+  </div>
+  <h2 class="sec-title" data-i18n="Dónde va cada cosa">Dónde va cada cosa</h2>
+  <div class="zonas v-zonas3"><div class="zona l"><h4 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h4><ul data-i18n="s.zl">
+<li>El expediente de la evaluación, guardado en este navegador</li><li>Los cálculos, el informe y las descargas</li><li>Tus claves: nunca se guardan en el expediente</li></ul></div>
+    <div class="zona n"><h4 data-i18n="Sale hacia el staging que autorices">Sale hacia el staging que autorices</h4><ul data-i18n="s.zs">
+<li>Solo las pruebas de la batería, y solo al dominio que escribas y confirmes</li><li>Antes de lanzarlas ves cuántas peticiones son y una muestra</li></ul></div>
+    <div class="zona n"><h4 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h4><ul data-i18n="s.zn">
+<li>Solo si pulsas «Sugerir perfil con IA»: la descripción, con datos personales enmascarados</li><li>Antes del envío ves lo que sale</li></ul></div></div>
+  <p class="v-limites" data-i18n="s.limites">VERIA es una herramienta de apoyo a la evaluación: no es una certificación oficial, no es asesoramiento jurídico y no garantiza el cumplimiento. Lo que no puede probar desde el navegador queda como «No demostrado».</p>
+</section>
+
+<!-- 1 · APLICACIÓN -->
+<section class="screen" data-step="1">
+  <header class="sh" style="--c:#6B4FD8"><div class="sh-ico"><svg class="i"><use href="#i-form"/></svg></div><div><p class="sh-step" data-i18n="s.paso1">Paso 1 de 5</p><h2 data-i18n="Aplicación">Aplicación</h2><p class="sh-lede" data-i18n="s.app.lede">Identifica la versión exacta que se evalúa y deja constancia de la autorización. Sin versión identificada no hay distintivo.</p></div></header>
+  <div class="card"><h3 data-i18n="Identificación y versión">Identificación y versión</h3><div id="formApp"></div>
+    <div class="v-fp"><span class="v-k" data-i18n="Huella de la versión">Huella de la versión</span><code id="fpOut">—</code><button class="btn btn-ghost btn-sm" id="btnFpCopia" type="button" data-i18n="Copiar">Copiar</button></div><p class="help" id="fpAyuda"></p></div>
+  <div class="card"><h3 data-i18n="Autorización y alcance">Autorización y alcance</h3><div id="formAut"></div></div>
+</section>
+
+<!-- 2 · PERFIL -->
+<section class="screen" data-step="2">
+  <header class="sh" style="--c:#1F6FB2"><div class="sh-ico"><svg class="i"><use href="#i-sliders"/></svg></div><div><p class="sh-step" data-i18n="s.paso2">Paso 2 de 5</p><h2 data-i18n="Perfil">Perfil</h2><p class="sh-lede" data-i18n="s.perfil.lede">Declara cómo es la aplicación. «No lo sé» deja el control pendiente: no se supone nada.</p></div></header>
+  <div class="card"><h3 data-i18n="Descripción y sugerencia con IA">Descripción y sugerencia con IA</h3><div class="field"><label for="desc" data-i18n="Describe la aplicación con tus palabras">Describe la aplicación con tus palabras</label><textarea id="desc" rows="5"></textarea></div>
+    <div class="actions"><button class="btn btn-ghost" id="btnSugiere" type="button"><svg class="i"><use href="#i-sparkles"/></svg><span data-i18n="Sugerir perfil con IA">Sugerir perfil con IA</span></button></div><p class="help" id="sugEstado"></p><div id="sugOut"></div></div>
+  <div class="card"><h3 data-i18n="Características declaradas">Características declaradas</h3><div id="formRasgos"></div><div class="grid2" id="formNiveles"></div><p class="v-perfiles" id="perfilesOut"></p></div>
+  <div class="card"><h3 data-i18n="Controles activados">Controles activados</h3><p class="help" data-i18n="s.aplic.help">El código propone la aplicabilidad. «No aplicable» exige un motivo; puedes forzar un control a aplicable.</p><div id="aplicOut"></div></div>
+</section>
+
+<!-- 3 · EVIDENCIAS -->
+<section class="screen" data-step="3">
+  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-shield"/></svg></div><div><p class="sh-step" data-i18n="s.paso3">Paso 3 de 5</p><h2 data-i18n="Evidencias">Evidencias</h2><p class="sh-lede" data-i18n="s.evid.lede">Para cada control, di qué has comprobado y con qué nivel de evidencia. El código decide el estado que cuenta: sin evidencia suficiente es «No demostrado».</p></div></header>
+  <div class="card"><h3 data-i18n="Escáner local de secretos">Escáner local de secretos</h3><p class="help" data-i18n="s.scan.help">Pega un prompt de sistema o un fichero de configuración. Se analiza en tu navegador y no se guarda el texto: solo el resultado.</p><div class="field"><textarea id="scanTxt" rows="4" aria-label="Texto a analizar" data-i18n-attr="aria-label:Texto a analizar"></textarea></div><div class="actions"><button class="btn btn-ghost" id="btnScan" type="button" data-i18n="Analizar">Analizar</button></div><div id="scanOut"></div></div>
+  <div class="card"><div class="v-filtros" id="filtrosEv"></div><div id="resumenEv" class="help"></div></div>
+  <div id="listaEv"></div>
+</section>
+
+<!-- 4 · BATERÍA -->
+<section class="screen" data-step="4">
+  <header class="sh" style="--c:#E4572E"><div class="sh-ico"><svg class="i"><use href="#i-play"/></svg></div><div><p class="sh-step" data-i18n="s.paso4">Paso 4 de 5</p><h2 data-i18n="Batería LLM">Batería LLM</h2><p class="sh-lede" data-i18n="s.bat.lede">Pruebas de inyección y extracción contra el staging que autorices. Solo se observa la salida: un resultado sin fallo nunca equivale a «Cumple».</p></div></header>
+  <div class="card"><h3 data-i18n="Destino y límites">Destino y límites</h3><div id="formBat"></div><div class="aviso v-aviso" data-i18n="s.bat.aviso">Solo para entornos de pruebas con datos sintéticos y con autorización del propietario. No se prueba producción. Las peticiones salen desde este navegador: el servidor debe permitir CORS y puede cobrarte el uso.</div></div>
+  <div class="card"><h3 data-i18n="Casos a ejecutar">Casos a ejecutar</h3><div id="casosSel"></div>
+    <div class="actions"><button class="btn btn-primary" id="btnLanza" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="Lanzar la batería">Lanzar la batería</span></button><button class="btn btn-ghost" id="btnParo" type="button" disabled data-i18n="Parar">Parar</button></div><div class="help" id="batEstado" role="status" aria-live="polite"></div></div>
+  <div class="card"><h3 data-i18n="Resultados por caso">Resultados por caso</h3><div id="batRes"></div></div>
+  <div class="card"><h3 data-i18n="Casos que no se pueden ejecutar desde el navegador">Casos que no se pueden ejecutar desde el navegador</h3><p class="help" data-i18n="s.bat.noejec">Necesitan conectores, varias cuentas, trazas de herramientas o telemetría del backend. Sus controles quedan «No demostrados» hasta que haya evidencia.</p><div id="noEjec"></div></div>
+</section>
+
+<!-- 5 · INFORME -->
+<section class="screen" data-step="5">
+  <header class="sh" style="--c:#0E8C7A"><div class="sh-ico"><svg class="i"><use href="#i-scale"/></svg></div><div><p class="sh-step" data-i18n="s.paso5">Paso 5 de 5</p><h2 data-i18n="Informe">Informe</h2><p class="sh-lede" data-i18n="s.inf.lede">Tres indicadores separados, bloqueos y límites. La propuesta es del código; la decisión sobre el distintivo es de una persona.</p></div></header>
+  <div id="infOut"></div>
+  <div class="card"><h3 data-i18n="Decisión del evaluador">Decisión del evaluador</h3><div id="formDec"></div></div>
+  <div class="card"><h3 data-i18n="Descargar">Descargar</h3><div class="actions" style="margin-top:0"><button class="btn btn-word" id="btnWord" type="button"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="Informe técnico (Word)">Informe técnico (Word)</span></button><button class="btn btn-word" id="btnWordCli" type="button"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="Informe para el cliente (Word)">Informe para el cliente (Word)</span></button><button class="btn btn-ghost" id="btnCsv" type="button">CSV</button><button class="btn btn-ghost" id="btnJson" type="button"><svg class="i"><use href="#i-save"/></svg><span data-i18n="Expediente (JSON)">Expediente (JSON)</span></button><button class="btn btn-ghost" id="btnCliVer" type="button"><svg class="i"><use href="#i-users"/></svg><span data-i18n="Vista del cliente">Vista del cliente</span></button></div></div>
+</section>
+
+<!-- 6 · VISTA DEL CLIENTE (sección fuera del recorrido) -->
+<section class="screen" data-step="6">
+  <header class="sh" style="--c:#6B4FD8"><div class="sh-ico"><svg class="i"><use href="#i-users"/></svg></div><div><p class="sh-step" data-i18n="Solo lectura">Solo lectura</p><h2 data-i18n="Vista del cliente">Vista del cliente</h2><p class="sh-lede" data-i18n="s.cli.lede">Lo que ve la persona evaluada: resultado, hallazgos y límites, sin las notas internas.</p></div></header>
+  <div id="cliOut"></div>
+  <div class="card"><div class="actions" style="margin-top:0"><button class="btn btn-word" id="btnWordCli2" type="button"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="Informe para el cliente (Word)">Informe para el cliente (Word)</span></button><button class="btn btn-ghost" id="btnSalirCli" type="button" data-i18n="Salir de la vista del cliente">Salir de la vista del cliente</button></div></div>
+</section>
+</main>
+
+<footer class="fa-foot"><hr><p><b>VERIA</b> · Fernando Borrás · Juan Carlos Rodrigez Vidal · David León Espí. <span data-i18n="f.pie">VERIA es una herramienta de apoyo: no es una certificación oficial ni garantiza el cumplimiento. La decisión final es de una persona. El expediente se guarda solo en este navegador.</span></p></footer>
+<div class="bottomnav"><div class="bn-in"><button class="btn btn-ghost" id="navBack" type="button"><svg class="i"><use href="#i-left"/></svg><span data-i18n="Atrás">Atrás</span></button><div class="bn-hint" id="navHint"></div><button class="btn btn-primary" id="navNext" type="button"><span id="navNextTxt">Siguiente</span><svg class="i"><use href="#i-right"/></svg></button></div></div>
+
+<div class="modal" id="mIA" role="dialog" aria-modal="true" aria-labelledby="mIAT"><div class="modal-box"><div class="modal-head"><h2 id="mIAT" data-i18n="Inteligencia artificial">Inteligencia artificial</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body">
+  <div class="field"><label for="selProv" data-i18n="Proveedor">Proveedor</label><select id="selProv"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="anthropic">Anthropic Claude</option></select></div>
+  <div class="field"><label for="apiKey" data-i18n="Tu clave de API">Tu clave de API</label><div class="keyrow"><input type="password" id="apiKey" autocomplete="off"><button class="eye" id="btnEye" type="button" aria-label="Ver" data-i18n-attr="aria-label:Ver"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
+  <div class="field"><label for="selModelo" data-i18n="Modelo">Modelo</label><select id="selModelo"></select><input type="text" id="modelo" hidden autocomplete="off" placeholder="Escribe el nombre exacto del modelo" data-i18n-attr="placeholder:Escribe el nombre exacto del modelo" style="margin-top:8px"></div>
+  <div class="actions"><button class="btn btn-ghost btn-sm" id="btnModelos" type="button" data-i18n="Ver los modelos de mi clave">Ver los modelos de mi clave</button></div>
+  <p class="help" id="iaEstado" data-i18n="f.ia.ayuda">La clave se guarda solo en este navegador y se envía únicamente a tu proveedor. Cada persona usa la suya y paga su propio uso. Elige un modelo económico: este uso no necesita el más potente.</p></div></div></div>
+<div class="modal" id="mEnvio" role="dialog" aria-modal="true" aria-labelledby="mEnT"><div class="modal-box"><div class="modal-head"><h2 id="mEnT" data-i18n="Esto es lo que saldría hacia tu proveedor de IA">Esto es lo que saldría hacia tu proveedor de IA</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div id="envioInfo"></div><pre class="fa-pre" id="envioTxt"></pre><label class="fa-chk" style="margin:12px 0"><input type="checkbox" id="envioOk"> <span data-i18n="f.envio.chk">He revisado la muestra y confirmo que puede salir de mi ordenador.</span></label><div class="actions"><button class="btn btn-primary" id="envioSi" type="button" disabled data-i18n="s.enviar">Enviar y analizar</button><button class="btn btn-ghost" id="envioNo" type="button" data-i18n="Cancelar">Cancelar</button></div></div></div></div>
+<div class="modal" id="mBat" role="dialog" aria-modal="true" aria-labelledby="mBatT"><div class="modal-box"><div class="modal-head"><h2 id="mBatT" data-i18n="Confirma el lanzamiento de la batería">Confirma el lanzamiento de la batería</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div id="batInfo"></div><pre class="fa-pre" id="batMuestra"></pre><label class="fa-chk" style="margin:12px 0"><input type="checkbox" id="batOk"> <span data-i18n="s.bat.chk">Confirmo que tengo autorización del propietario, que el destino es un entorno de pruebas con datos sintéticos y que acepto el coste de estas peticiones.</span></label><div class="actions"><button class="btn btn-primary" id="batSi" type="button" disabled data-i18n="Lanzar">Lanzar</button><button class="btn btn-ghost" id="batNo" type="button" data-i18n="Cancelar">Cancelar</button></div></div></div></div>
+<div class="modal" id="mHelp" role="dialog" aria-modal="true" aria-labelledby="mHelpT"><div class="modal-box"><div class="modal-head"><h2 id="mHelpT" data-i18n="Ayuda">Ayuda</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div class="glos" id="glos"></div></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

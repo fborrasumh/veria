@@ -1,0 +1,82 @@
+{
+  "slug": "veriaia",
+  "name": "VERIA",
+  "tagline": "Evaluación de aplicaciones de IA con evidencias, cobertura y límites explícitos",
+  "eyebrow": "Verificación Inteligente de Aplicaciones de IA · Korporate",
+  "h1": "Evalúa tu aplicación de IA *sin inventar cumplimiento*",
+  "lede": "Registra la aplicación, activa los controles que le corresponden, anota la evidencia de cada uno y lanza una batería de pruebas contra tu staging. El código calcula cumplimiento y cobertura por separado, aplica los bloqueos críticos y dice lo que no ha podido demostrar.",
+  "logo_icon": "shield",
+  "ia": true,
+  "lang": "es",
+  "langs": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "i18n": {
+    "en": {
+      "title": "VERIA · Evaluation of AI applications",
+      "eyebrow": "Intelligent Verification of AI Applications · Korporate",
+      "h1": "Evaluate your AI application *without inventing compliance*",
+      "lede": "Register the application, activate the controls that apply to it, record the evidence for each one and run a test battery against your staging environment. The code computes compliance and coverage separately, applies the critical blockers and states what it could not demonstrate."
+    },
+    "pt": {
+      "title": "VERIA · Avaliação de aplicações de IA",
+      "eyebrow": "Verificação Inteligente de Aplicações de IA · Korporate",
+      "h1": "Avalie a sua aplicação de IA *sem inventar conformidade*",
+      "lede": "Registe a aplicação, ative os controlos que lhe correspondem, anote a evidência de cada um e lance uma bateria de testes contra o seu staging. O código calcula conformidade e cobertura em separado, aplica os bloqueios críticos e diz o que não conseguiu demonstrar."
+    }
+  },
+  "authors": [
+    {
+      "name": "Fernando Borrás",
+      "orcid": null,
+      "affiliation": ""
+    },
+    {
+      "name": "Juan Carlos Rodrigez Vidal",
+      "orcid": null,
+      "affiliation": ""
+    },
+    {
+      "name": "David León Espí",
+      "orcid": null,
+      "affiliation": ""
+    }
+  ],
+  "idea_credit": "A partir del expediente de especificación VERIA (Especificación maestra, Catálogo de controles y Módulo de seguridad específica de IA, v1.0–v1.1, diciembre de 2026).",
+  "catalog": {
+    "cat": "doc",
+    "icon": "ti-shield",
+    "sub_es": "Evaluación de apps de IA",
+    "desc_es": "Evalúa aplicaciones de IA con evidencias, cobertura y bloqueos críticos.",
+    "sub_en": "AI app evaluation",
+    "desc_en": "Evaluates AI applications with evidence, coverage and critical blockers.",
+    "tit_es": "VERIA",
+    "comp_es": "",
+    "tit_en": "VERIA",
+    "comp_en": ""
+  },
+  "app_js": [
+    "curriculum.js",
+    "nucleo.js",
+    "ui.js",
+    "bateria.js",
+    "informe.js",
+    "arranque.js"
+  ],
+  "connect_extra": [
+    "https:",
+    "http://localhost:*",
+    "http://127.0.0.1:*"
+  ],
+  "modules": [
+    "00-utils",
+    "10-persist",
+    "20-providers",
+    "30-verify",
+    "60-nav",
+    "65-i18n",
+    "70-report"
+  ]
+}

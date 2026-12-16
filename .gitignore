@@ -1,0 +1,5 @@
+all.js
+__pycache__/
+*.pyc
+.DS_Store
+tests/smoke_test.py

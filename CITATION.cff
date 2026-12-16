@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Si usas este software, cítalo así."
+title: "VERIA: evaluación de aplicaciones de IA con evidencias, cobertura y límites explícitos"
+version: 0.1.0
+date-released: 2026-12-16
+license: MIT
+authors:
+  - family-names: Borrás
+    given-names: Fernando
+  - family-names: Rodrigez Vidal
+    given-names: Juan Carlos
+  - family-names: León Espí
+    given-names: David
+abstract: "Herramienta de apoyo, en un solo HTML, para registrar, perfilar y evaluar aplicaciones de IA con evidencias por control. No es una certificación oficial."
